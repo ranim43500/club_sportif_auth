@@ -21,6 +21,8 @@ exports.register = async (req, res) => {
     const token = jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "1h" });
 
     res.json({ token });
+    console.log (" connexion reussi") ; 
+    console.log(res.status(200)) ; 
   } catch (err) {
     console.error(err.message);
     res.status(500).send("Erreur serveur");
